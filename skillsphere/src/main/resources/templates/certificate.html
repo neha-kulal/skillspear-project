@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>SkillSphere Certificate</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family: 'Georgia', serif;
+            background: linear-gradient(to right, #e0eafc, #cfdef3);
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .certificate{
+            width:900px;
+            background:white;
+            padding:60px;
+            border:15px solid #1e3c72;
+            position:relative;
+            box-shadow:0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .certificate::before{
+            content:'';
+            position:absolute;
+            top:15px;
+            left:15px;
+            right:15px;
+            bottom:15px;
+            border:3px solid gold;
+        }
+
+        .logo{
+            text-align:center;
+            font-size:38px;
+            font-weight:bold;
+            color:#1e3c72;
+            margin-bottom:20px;
+        }
+
+        .title{
+            text-align:center;
+            font-size:50px;
+            color:#1e3c72;
+            margin-bottom:30px;
+            font-weight:bold;
+        }
+
+        .subtitle{
+            text-align:center;
+            font-size:24px;
+            margin-bottom:25px;
+            color:#555;
+        }
+
+        .student-name{
+            text-align:center;
+            font-size:42px;
+            color:#000;
+            margin:25px 0;
+            font-weight:bold;
+            border-bottom:2px solid #444;
+            display:inline-block;
+            padding-bottom:10px;
+        }
+
+        .center{
+            text-align:center;
+        }
+
+        .course-name{
+            color:#0d6efd;
+            font-size:32px;
+            margin-top:15px;
+            font-weight:bold;
+        }
+
+        .footer{
+            margin-top:70px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .signature{
+            text-align:center;
+        }
+
+        .line{
+            width:220px;
+            border-top:2px solid black;
+            margin-bottom:10px;
+        }
+
+        .date{
+            font-size:18px;
+            color:#444;
+        }
+
+        .seal{
+            position:absolute;
+            right:60px;
+            bottom:70px;
+            width:120px;
+            height:120px;
+            border-radius:50%;
+            border:8px solid gold;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            color:goldenrod;
+            font-size:18px;
+            font-weight:bold;
+            transform:rotate(-15deg);
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="certificate">
+
+    <div class="logo">
+        SkillSphere
+    </div>
+
+    <div class="title">
+        CERTIFICATE
+    </div>
+
+    <div class="subtitle">
+        This certificate is proudly presented to
+    </div>
+
+    <div class="center">
+        <div class="student-name" th:text="${studentName}"></div>
+    </div>
+
+    <div class="subtitle">
+        for successfully completing the course
+    </div>
+
+    <div class="center">
+        <div class="course-name" th:text="${courseName}"></div>
+    </div>
+
+    <div class="footer">
+
+        <div class="signature">
+            <div class="line"></div>
+            <p>Instructor Signature</p>
+        </div>
+
+        <div class="date">
+            Date: 2026
+        </div>
+
+    </div>
+
+    <div class="seal">
+        VERIFIED
+    </div>
+
+</div>
+
+</body>
+</html>
